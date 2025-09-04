@@ -9,6 +9,10 @@
     <router-link to="/list">
       <button>{{$t("message.label_knowledge_list")}}</button>
     </router-link>
+    <router-link to="/Quiz">
+      <button>クイズ画面に遷移</button>
+    </router-link>
+
   </div>
 </template>
 
