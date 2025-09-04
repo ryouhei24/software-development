@@ -25,76 +25,41 @@
 <script setup lang="ts">
 import { ref, defineProps } from 'vue';
 
-// --- Propsの定義 ---
-// 親コンポーネントから isChild を受け取る
-// <ChatComponent :isChild="true" /> のように使われることを想定
-const props = defineProps({
-  isChild: {
-    type: Boolean,
-    required: true,
-  }
-});
+// --- props で type を受け取る ---
+const props = defineProps<{ type: string }>()
 
-// --- 知識ベース (本来は外部ファイルやDBから読み込む) ---
-// chat.txtの中身をJavaScriptのオブジェクト配列として定義
+// type が「子供」の場合のみ true
+const isChild = props.type === '子供'
+
+// --- 知識ベース ---
 const museumData = [
-  {
-    name: "縄文土器",
-    description: "縄文土器が大きかった理由の一つは、食料を煮炊きするためです。大きな土器でたくさんの木の実などを一度に調理していました。",
-    shop: "博物館のミュージアムショップで、縄文土器のミニチュアモデルを買うことができますよ！"
-  },
-  {
-    name: "弥生土器",
-    description: "弥生土器は縄文土器に比べて薄くて硬いのが特徴です。これは、より高い温度で焼ける技術が生まれたからです。",
-    shop: "" // shop情報がない例
-  },
-  {
-    name: "銅鐸",
-    description: "銅鐸は祭りで使われたベルのようなものだと考えられています。何に使われたか、まだ謎が多い道具です。",
-    shop: "近くの歴史資料館では、銅鐸のレプリカに触れる体験ができます。"
-  },
+  { name: "縄文土器", description: "縄文土器が大きかった理由の一つは、食料を煮炊きするためです。大きな土器でたくさんの木の実などを一度に調理していました。", shop: "博物館のミュージアムショップで、縄文土器のミニチュアモデルを買うことができますよ！" },
+  { name: "弥生土器", description: "弥生土器は縄文土器に比べて薄くて硬いのが特徴です。これは、より高い温度で焼ける技術が生まれたからです。", shop: "" },
+  { name: "銅鐸", description: "銅鐸は祭りで使われたベルのようなものだと考えられています。何に使われたか、まだ謎が多い道具です。", shop: "近くの歴史資料館では、銅鐸のレプリカに触れる体験ができます。" },
 ];
 
-// --- リアクティブな変数 ---
-interface Message {
-  id: number;
-  text: string;
-  sender: 'bot' | 'user';
-}
-
+// --- リアクティブ変数 ---
+interface Message { id: number; text: string; sender: 'bot' | 'user' }
 const messages = ref<Message[]>([
-  {
-    id: 1,
-    text: 'こんにちは！博物館AIです。\n知りたい展示物の名前と質問を「縄文土器: なんで大きいの？」という形で入力してください。',
-    sender: 'bot'
-  },
+  { id: 1, text: 'こんにちは！博物館AIです。\n知りたい展示物の名前と質問を「縄文土器: なんで大きいの？」という形で入力してください。', sender: 'bot' },
 ]);
-
 const newMessage = ref('');
 let nextId = 2;
 
-// --- メッセージ送信とRAGロジック ---
+// --- メッセージ送信 ---
 const handleSendMessage = () => {
   const trimmedMessage = newMessage.value.trim();
-  if (trimmedMessage === '') return;
+  if (!trimmedMessage) return;
 
-  // 1. ユーザーのメッセージを画面に追加
-  messages.value.push({
-    id: nextId++,
-    text: trimmedMessage,
-    sender: 'user',
-  });
+  messages.value.push({ id: nextId++, text: trimmedMessage, sender: 'user' });
   newMessage.value = '';
 
-  // 2. ボットの応答を生成（少し遅延させて自然に見せる）
-  setTimeout(() => {
-    generateBotResponse(trimmedMessage);
-  }, 500);
+  setTimeout(() => generateBotResponse(trimmedMessage), 500);
 };
 
-// ボットの応答を生成するメインの関数
+// --- ボット応答 ---
 const generateBotResponse = (userInput: string) => {
-  const parts = userInput.split(/[:：]/); // 全角・半角のコロンで分割
+  const parts = userInput.split(/[:：]/);
   const exhibitName = parts[0]?.trim();
 
   if (!exhibitName) {
@@ -102,47 +67,29 @@ const generateBotResponse = (userInput: string) => {
     return;
   }
 
-  // 3. 知識ベースから完全一致する展示物を探す (Retrieval)
   const foundExhibit = museumData.find(item => item.name === exhibitName);
 
   if (foundExhibit) {
-    // 4. 見つかった場合：応答を生成 (Generation)
-    let answer = "";
-    // isChildプロパティに応じて応答を変化
-    if (props.isChild) {
-      answer = `「${foundExhibit.name}」だね！\n${foundExhibit.description.replace(/です|ます/g, 'だよ')}`;
-    } else {
-      answer = `「${foundExhibit.name}」に関するご質問ですね。\n${foundExhibit.description}`;
-    }
+    let answer = isChild
+        ? `「${foundExhibit.name}」だね！\n${foundExhibit.description.replace(/です|ます/g, 'だよ')}`
+        : `「${foundExhibit.name}」に関するご質問ですね。\n${foundExhibit.description}`;
     addBotMessage(answer);
 
-    // 5. shop情報があれば、追加でメッセージを送信
-    if (foundExhibit.shop) {
-      setTimeout(() => {
-        addBotMessage(foundExhibit.shop);
-      }, 800); // 1つ目のメッセージより少し遅れて表示
-    }
+    if (foundExhibit.shop) setTimeout(() => addBotMessage(foundExhibit.shop), 800);
   } else {
-    // 6. 見つからない場合：部分一致するものを探して提案
     const suggestion = museumData.find(item => userInput.includes(item.name));
-    if (suggestion) {
-      addBotMessage(`「${exhibitName}」は見つかりませんでした。もしかして「${suggestion.name}」のことですか？`);
-    } else {
-      addBotMessage("申し訳ありません、その展示物に関する情報は見つかりませんでした。");
-    }
+    addBotMessage(suggestion
+        ? `「${exhibitName}」は見つかりませんでした。もしかして「${suggestion.name}」のことですか？`
+        : "申し訳ありません、その展示物に関する情報は見つかりませんでした。"
+    );
   }
 };
 
-// ボットのメッセージを配列に追加するヘルパー関数
 const addBotMessage = (text: string) => {
-  messages.value.push({
-    id: nextId++,
-    text,
-    sender: 'bot'
-  });
+  messages.value.push({ id: nextId++, text, sender: 'bot' });
 };
-
 </script>
+
 
 <style scoped>
 /* スタイルは前回の回答と同じなので省略。必要であれば前回のものをコピーしてください */

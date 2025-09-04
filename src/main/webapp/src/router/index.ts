@@ -31,13 +31,6 @@ const routes: Array<RouteRecordRaw> = [
     name: 'Edit',
     component: () => import('@/components/knowledge/edit.vue')
   },
-
-    {
-        path: '/chat大人',
-        name: 'chat大人',
-        component: () => import('@/components/chatbot/chat大人.vue')
-    },
-
     {
         path: '/結果発表',
         name: '結果発表',
@@ -55,9 +48,10 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('@/components/quiz/QuizResult.vue')
     },
     {
-        path: '/chat',
+        path: '/chat/:type',  // ← 動的ルートパラメータ
         name: 'Chat',
-        component: () => import('@/components/chatbot/chat.vue')
+        component: () => import('@/components/chatbot/chat.vue'),
+        props: route => ({ type: route.params.type })  // type を props として渡す
     },
 ]
 

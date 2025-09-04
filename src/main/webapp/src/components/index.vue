@@ -5,21 +5,14 @@
 
     <br>
     <div class="chat-buttons">
-      <router-link to="/chat大人">
+      <router-link to="/chat/大人">
         <button class="chat-btn">{{$t("message.button_go_chat大人")}}</button>
       </router-link>
-      <router-link to="/chatこども">
+      <router-link to="/chat/子供">
         <button class="chat-btn">{{$t("message.button_go_chatこども")}}</button>
       </router-link>
-    </div>
-
-    <router-link to="/結果発表">
-      <button>{{$t("message.button_go_結果発表")}}</button>
-    </router-link>
-    <router-link to="/chat">
-      <button>chat画面に遷移</button>
-    </router-link>
   </div>
+    </div>
 </template>
 
 <script setup lang="ts">
