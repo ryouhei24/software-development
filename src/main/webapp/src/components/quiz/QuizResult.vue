@@ -4,10 +4,12 @@
     <p class="score-text">あなたのスコアは {{ score }}点です!!</p>
     <div v-if="score === 100" class="result-score">
       満点!! 景品ゲットおめでとう!
-      この画面を写真で撮って受付に見せよう !!
+      この画面を写真で撮って受付に見せよう<br>
+      景品を手に入れよう!!
     </div>
     <div v-else class="result-score">
-      この画面を写真で撮って受付に見せよう !!
+      この画面を写真で撮って受付に見せて<br>
+      景品を手に入れよう!!
     </div>
     <div class="answers-review">
       <h3>解答と解説</h3>
