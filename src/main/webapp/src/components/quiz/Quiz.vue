@@ -82,6 +82,44 @@ export default {
 }
 .question-block {
   margin-bottom: 30px;
+  /* 背景画像 */
+  background-image: url('/images/quiz.jpeg'); /* public/images に配置 */
+  background-size: cover;      /* ブロックいっぱいに画像 */
+  background-repeat: no-repeat;
+  background-position: center;
+
+  /* 枠と文字の見やすさ調整 */
+  border-radius: 8px;
+  padding: 20px;
+  color: white;                /* 文字が背景に埋もれないように */
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+.question-block {
+  position: relative; /* オーバーレイ用 */
+  margin-bottom: 30px;
+  border-radius: 8px;
+  overflow: hidden;  /* オーバーレイをはみ出させない */
+  background-image: url('/images/quiz.jpeg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 20px;
+  color: white;
+}
+
+.question-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4); /* 半透明黒 */
+  z-index: 0;
+}
+
+/* テキストをオーバーレイの上に出す */
+.question-title, .question, .answers {
+  position: relative;
+  z-index: 1;
 }
 .question-title {
   font-size: 1.5rem;

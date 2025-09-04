@@ -1,8 +1,8 @@
 <template>
   <div class="hello">
-    <p>{{ $t("message.title_top") }}</p>
-    <h1>{{ $t("message.label_index_message") }}</h1>
 
+    <h1 class="title">
+      nigiw<span class="highlight">AI</span></h1>
     <br>
     <div class="chat-buttons">
       <router-link to="/chat/大人">
@@ -19,6 +19,28 @@
 </script>
 
 <style scoped>
+.title {
+  font-size: 100px;                /* 文字を大きく */
+  font-weight: bold;
+  color: white;                     /* 背景に映える色 */
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.7); /* 見やすく */
+  margin-top: 50px;                 /* 上に余白 */
+}
+.highlight {
+  color: #FFD700; /* 好きな色に変更可能（例：ゴールド） */
+}
+.hello {
+  background-image: url('/images/hakubutukan.jpeg'); /* public内の画像を指定 */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 100vh; /* ページ全体の高さ */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 .chat-buttons {
   display: flex;
   justify-content: center; /* 中央揃え */
