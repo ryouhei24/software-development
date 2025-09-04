@@ -31,6 +31,11 @@ const routes: Array<RouteRecordRaw> = [
     name: 'Edit',
     component: () => import('@/components/knowledge/edit.vue')
   },
+    {
+        path: '/chat',
+        name: 'Chat',
+        component: () => import('@/components/chatbot/chat.vue')
+    },
 ]
 
 const router = createRouter({
