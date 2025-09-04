@@ -1,12 +1,8 @@
 <template>
   <div id="app">
     <header>
-      <p>
-        <router-link to="/">
-          <a>kobo6Intro</a>
-        </router-link>
-        <button id="button-lang" @click="lang()">{{ $t("message.button_language") }}</button>
-      </p>
+      <router-link to="/" class="header-link">kobo6Intro</router-link>
+      <button class="lang-btn" @click="lang()">{{ $t("message.button_language") }}</button>
     </header>
     <div id="header"></div>
     <router-view id="main"/>
@@ -39,8 +35,10 @@ header {
   background-color: lightgray;
   color: #00b4b4;
   height: 60px;
-  padding-top: 10px;
-  padding-left: 10px;
+  padding: 0 25px; /* 上下のpaddingをなくし、左右の余白に変更 */
+  display: flex;
+  align-items: center; /* 要素を垂直方向に中央揃え */
+  justify-content: space-between; /* 要素を両端に配置 */
 }
 
 body , html {
@@ -56,6 +54,13 @@ body , html {
   margin-top: 30px;
   text-align: center;
 }
+.header-link {
+  color: inherit; /* 親要素(header)の文字色を継承 */
+  text-decoration: none; /* 下線を削除 */
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
 /* 各ボタン */
 button {
   background-color: #04848c;
@@ -69,8 +74,7 @@ button:hover {
   color: #04848c;
 }
 #button-lang {
-  position: absolute;
-  right: 30px;
+  position: static; /* position: absolute を無効化 */
 }
 /* ジャンケンセレクトボックス */
 select {
@@ -82,5 +86,21 @@ select {
   font-size: xx-large;
   font-weight: bold;
   color: #364e96;
+}
+
+.lang-btn {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  /* Flexboxで中央揃えになったため、margin-topは不要 */
+  margin: 0;
+  transition: background-color 0.3s ease;
+}
+.lang-btn:hover {
+  background-color: #218838;
 }
 </style>
