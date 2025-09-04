@@ -92,6 +92,18 @@ const addBotMessage = (text: string) => {
 
 
 <style scoped>
+.chat-window {
+  background-image: url('/images/tenzi.jpeg'); /* public内の画像を指定 */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 100vh; /* ページ全体の高さ */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 /* スタイルは前回の回答と同じなので省略。必要であれば前回のものをコピーしてください */
 /* 全体のコンテナ */
 .chat-container {

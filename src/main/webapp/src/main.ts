@@ -1,18 +1,8 @@
 import {createApp} from 'vue';
-import axios from 'axios';
 import App from './App.vue';
 import router from './router';
 import {createPinia} from 'pinia';
 import {createI18n} from 'vue-i18n';
-
-//import Quiza from './Quiz.vue';
-//import QuizResult from './QuizResult.vue';
-
-declare module '@vue/runtime-core' {
-    interface ComponentCustomProperties {
-        $axios: typeof axios;
-    }
-}
 
 const messages = {
     en: {
@@ -54,6 +44,7 @@ const messages = {
             結果発表: "結果発表",
             点数: "点数",
             数字: "４",
+
             label_index_message: "nigiwAI",
             button_go_jyanken: "ジャンケン",
             button_language: "English",
@@ -86,11 +77,7 @@ const messages = {
         }
     }
 };
-/*
-const app = createApp(QuizApp);
-app.config.globalProperties.$axios = axios;
-app.mount('#app');
-*/
+
 const i18n = createI18n({
     locale: 'ja',
     legacy: false,
