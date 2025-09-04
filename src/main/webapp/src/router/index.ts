@@ -9,7 +9,7 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/select',
     name: 'Select',
-    component: () => import('@/components/jyanken/select.vue')
+    component: () => import('@/components/jyanken/select.vue')  //jyanken
   },
   {
     path: '/result',
@@ -31,6 +31,18 @@ const routes: Array<RouteRecordRaw> = [
     name: 'Edit',
     component: () => import('@/components/knowledge/edit.vue')
   },
+
+    {
+        path: '/chat大人',
+        name: 'chat大人',
+        component: () => import('@/components/chatbot/chat大人.vue')
+    },
+
+    {
+        path: '/結果発表',
+        name: '結果発表',
+        component: () => import('@/components/クイズ/結果発表.vue')
+    },
 ]
 
 const router = createRouter({

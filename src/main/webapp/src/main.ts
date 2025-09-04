@@ -9,7 +9,7 @@ const messages = {
         message: {
             // labels for index page
             title_top: "Top page",
-            label_index_message: "Hello, Intro to Development Projects!",
+            label_index_message: "nigiwAI",
             button_go_jyanken: "Go to Jyanken page",
             button_language: "日本語",
             // labels for select.vue
@@ -40,10 +40,16 @@ const messages = {
     ja: {
         message: {
             // labels for index page
-            title_top: "トップページ",
-            label_index_message: "ハロー、開発プロジェクト入門！",
-            button_go_jyanken: "ジャンケンページへ",
+            title_top: "ようこそ",
+            結果発表: "結果発表",
+            点数: "点数",
+            数字: "４",
+            label_index_message: "nigiwAI",
+            button_go_jyanken: "ジャンケン",
             button_language: "English",
+            button_go_chat大人:"大人",
+            button_go_chatこども:"こども",
+            button_go_結果発表:"結果発表",
             // labels for select.vue
             title_select: "ジャンケン",
             label_select_message: "ジャンケンをしよう！",
