@@ -1,7 +1,7 @@
 <template>
   <div class="select">
     <p>{{ $t("message.title_select") }}</p>
-    <h2>{{ $t("message.label_select_message") }}</h2>
+    <h1>{{ $t("message.label_select_message") }}</h1>
     <div>
       <select v-model="selected">
         <option v-for="option in options" :key="option.value" v-bind:value="option.value">

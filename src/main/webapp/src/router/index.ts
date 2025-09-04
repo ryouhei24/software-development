@@ -9,7 +9,7 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/select',
     name: 'Select',
-    component: () => import('@/components/jyanken/select.vue')
+    component: () => import('@/components/jyanken/select.vue')  //jyanken
   },
   {
     path: '/result',
@@ -32,6 +32,12 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/components/knowledge/edit.vue')
   },
     {
+        path: '/結果発表',
+        name: '結果発表',
+        component: () => import('@/components/クイズ/結果発表.vue')
+    },
+  
+    {
         path: '/quiz',
         name: 'Quiz',
         component: () => import('@/components/quiz/Quiz.vue')
@@ -42,9 +48,10 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('@/components/quiz/QuizResult.vue')
     },
     {
-        path: '/chat',
+        path: '/chat/:type',  // ← 動的ルートパラメータ
         name: 'Chat',
-        component: () => import('@/components/chatbot/chat.vue')
+        component: () => import('@/components/chatbot/chat.vue'),
+        props: route => ({ type: route.params.type })  // type を props として渡す
     },
 ]
 
