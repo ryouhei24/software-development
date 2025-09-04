@@ -2,7 +2,9 @@
   <div id="app">
     <header>
       <p>
-        kobo6Intro
+        <router-link to="/">
+          <a>kobo6Intro</a>
+        </router-link>
         <button id="button-lang" @click="lang()">{{ $t("message.button_language") }}</button>
       </p>
     </header>

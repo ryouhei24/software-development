@@ -1,4 +1,5 @@
 import {createRouter, createWebHashHistory, RouteRecordRaw} from 'vue-router';
+
 const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
@@ -39,6 +40,11 @@ const routes: Array<RouteRecordRaw> = [
         path: '/quizResult',
         name: '/QuizResult.',
         component: () => import('@/components/quiz/QuizResult.vue')
+    },
+    {
+        path: '/chat',
+        name: 'Chat',
+        component: () => import('@/components/chatbot/chat.vue')
     },
 ]
 
