@@ -15,7 +15,9 @@
           placeholder="例) 縄文土器: なんで大きいの？"
       ></textarea>
       <button @click="handleSendMessage" class="send-button">送信</button>
-      <button class="quiz-button">クイズ画面へ</button>
+      <router-link to="/Quiz">
+        <button class="quiz-button">クイズ画面へ</button>
+      </router-link>
     </div>
   </div>
 </template>

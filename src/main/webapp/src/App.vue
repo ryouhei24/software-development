@@ -2,7 +2,9 @@
   <div id="app">
     <header>
       <p>
-        kobo6Intro
+        <router-link to="/">
+          <a>kobo6Intro</a>
+        </router-link>
         <button id="button-lang" @click="lang()">{{ $t("message.button_language") }}</button>
       </p>
     </header>
@@ -28,8 +30,9 @@ const lang = () => {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: left;
+  text-align: center;
   color: #2c3e50;
+  margin-top: 60px;
 }
 
 header {

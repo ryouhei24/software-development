@@ -32,6 +32,16 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/components/knowledge/edit.vue')
   },
     {
+        path: '/quiz',
+        name: 'Quiz',
+        component: () => import('@/components/quiz/Quiz.vue')
+    },
+    {
+        path: '/quizResult',
+        name: '/QuizResult.',
+        component: () => import('@/components/quiz/QuizResult.vue')
+    },
+    {
         path: '/chat',
         name: 'Chat',
         component: () => import('@/components/chatbot/chat.vue')
