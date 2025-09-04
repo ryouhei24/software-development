@@ -1,6 +1,6 @@
 <template>
   <div class="hello">
-    <p>{{ $t("message.title_top") }}</p>
+
     <h1 class="title">
       nigiw<span class="highlight">AI</span></h1>
     <br>
