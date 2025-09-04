@@ -43,6 +43,22 @@ const routes: Array<RouteRecordRaw> = [
         name: '結果発表',
         component: () => import('@/components/クイズ/結果発表.vue')
     },
+  
+    {
+        path: '/quiz',
+        name: 'Quiz',
+        component: () => import('@/components/quiz/Quiz.vue')
+    },
+    {
+        path: '/quizResult',
+        name: '/QuizResult.',
+        component: () => import('@/components/quiz/QuizResult.vue')
+    },
+    {
+        path: '/chat',
+        name: 'Chat',
+        component: () => import('@/components/chatbot/chat.vue')
+    },
 ]
 
 const router = createRouter({

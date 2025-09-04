@@ -16,6 +16,9 @@
     <router-link to="/結果発表">
       <button>{{$t("message.button_go_結果発表")}}</button>
     </router-link>
+    <router-link to="/chat">
+      <button>chat画面に遷移</button>
+    </router-link>
   </div>
 </template>
 
