@@ -14,20 +14,40 @@ export const quizData: Question[] = [
     },
     {
         id: 2,
-        question: '古代エジプトのピラミッドは誰の墓として作られましたか？',
+        question: '福島の古墳はどれですか?',
         answers: [
-            { text: 'ファラオ', isCorrect: true },
-            { text: '神官', isCorrect: false },
-            { text: '戦士', isCorrect: false },
+            { text: '大塚山古墳', isCorrect: true },
+            { text: '石舞台古墳', isCorrect: false },
+            { text: '仁徳天皇陵古墳', isCorrect: false },
         ],
     },
     {
         id: 3,
-        question: '古代ローマの公衆浴場は、何という名前でしたか？',
+        question: ' 戊辰戦争で会津藩が降伏した城は何ですか？',
         answers: [
-            { text: 'コロッセウム', isCorrect: false },
-            { text: 'フォロ・ロマーノ', isCorrect: false },
-            { text: 'テルマエ', isCorrect: true },
+            {text: '白河小峰城', isCorrect: false},
+            {text: '鶴ヶ城', isCorrect: true},
+            {text: '二本松城', isCorrect: false},
         ],
     },
+    {
+        id: 4,
+        question: ' 戊辰戦争において、新政府軍と戦った会津藩の少年部隊の名前は何ですか？',
+        answers: [
+            {text: '清龍隊', isCorrect: false},
+            {text: '玄武対', isCorrect: false},
+            {text: '白虎隊', isCorrect: true},
+        ],
+    },
+
+    {
+        id: 5,
+        question:  '会津若松城の正式名称は何ですか？?',
+        answers: [
+            { text: '会津城', isCorrect: false },
+            { text: '若松城', isCorrect: false },
+            { text: '鶴ヶ城', isCorrect: true },
+        ],
+    },
+
 ];

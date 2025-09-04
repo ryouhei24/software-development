@@ -1,14 +1,9 @@
 <template>
   <div class="quiz-container">
-
     <div v-if="!quizIsFinished">
-
       <div v-for="(question, questionIndex) in allQuestions" :key="question.id" class="question-block">
-
         <h2 class="question-title">問題 {{ questionIndex + 1 }}</h2>
-
         <p class="question">{{ question.question }}</p>
-
         <div class="answers">
           <button
               v-for="(answer, answerIndex) in question.answers"
@@ -17,21 +12,14 @@
               :class="['answer-button', { 'selected': myAnswers[questionIndex] === answerIndex }]"
           >
             {{ answer.text }}
-
           </button>
-
         </div>
-
       </div>
-
       <button @click="submitMyAnswers" class="submit-button">回答を送信</button>
-
     </div>
-
     <div v-else>
-      <QuizResult :score="myScore" :totalQuestions="allQuestions.length" />
+      <QuizResult :score="myScore" :totalQuestions="allQuestions.length" :questions="allQuestions" :user-answers="myAnswers"/>
     </div>
-
   </div>
 
 </template>
@@ -63,15 +51,17 @@ export default {
     },
     // 回答を送信したときの処理
     submitMyAnswers() {
+      let correctCount = 0;
       // スコアを0にリセット
       this.myScore = 0;
       this.allQuestions.forEach((question, questionIndex) => {
         const selectedIndex = this.myAnswers[questionIndex];
         // ユーザーの回答が正解かどうかを確認
         if (selectedIndex !== -1 && question.answers[selectedIndex].isCorrect) {
-          this.myScore++;
+          correctCount++;
         }
       });
+      this.myScore = Math.floor((correctCount / this.allQuestions.length) * 100);
       // クイズを終了
       this.quizIsFinished = true;
     },
